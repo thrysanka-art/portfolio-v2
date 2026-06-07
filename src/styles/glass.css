@@ -1,0 +1,295 @@
+/**
+ * glass.css
+ * Shared stylesheet for GlassCard, CyberButton, NeonText components.
+ * Import once — components import it automatically.
+ */
+
+/* ── Design tokens ───────────────────────────────────────────────── */
+:root {
+  --g-cyan:    #00f5ff;
+  --g-purple:  #b400ff;
+  --g-pink:    #ff006e;
+  --g-green:   #00ff88;
+  --g-orange:  #ff8c00;
+  --g-glass:   rgba(10, 10, 22, 0.55);
+  --g-border:  rgba(255, 255, 255, 0.08);
+  --g-blur:    blur(22px);
+  --g-radius:  18px;
+  --g-trans:   all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   GLASS CARD
+══════════════════════════════════════════════════════════════════ */
+.glass-card {
+  position: relative;
+  background: var(--g-glass);
+  backdrop-filter: var(--g-blur);
+  -webkit-backdrop-filter: var(--g-blur);
+  border: 1px solid var(--g-border);
+  border-radius: var(--g-radius);
+  overflow: hidden;
+  transition: var(--g-trans);
+  cursor: none;
+}
+
+/* Animated neon border on hover */
+.glass-card--hover {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s ease;
+}
+
+.glass-card--hover:hover {
+  transform: translateY(-8px) scale(1.015);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.4),
+    0 0 0 1px var(--glow-color, var(--g-cyan)),
+    0 0 30px color-mix(in srgb, var(--glow-color, var(--g-cyan)) 25%, transparent);
+}
+
+/* Top shimmer highlight line */
+.glass-card__shimmer {
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--glow-color, var(--g-cyan)),
+    transparent
+  );
+  opacity: 0.5;
+  transition: opacity 0.3s;
+}
+
+.glass-card--hover:hover .glass-card__shimmer {
+  opacity: 1;
+  filter: blur(1px);
+}
+
+/* Rotating neon border on hover */
+.glass-card--hover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    var(--border-angle, 0deg),
+    var(--glow-color, var(--g-cyan)),
+    var(--g-purple),
+    var(--g-pink),
+    var(--glow-color, var(--g-cyan))
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.glass-card--hover:hover::before {
+  opacity: 1;
+  animation: glass-border-spin 3s linear infinite;
+}
+
+@property --border-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes glass-border-spin {
+  to { --border-angle: 360deg; }
+}
+
+.glass-card__content {
+  position: relative;
+  z-index: 1;
+}
+
+
+/* ══════════════════════════════════════════════════════════════════
+   CYBER BUTTON
+══════════════════════════════════════════════════════════════════ */
+.cyber-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 2rem;
+  border-radius: 50px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  cursor: none;
+  border: none;
+  outline: none;
+  overflow: hidden;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s ease;
+}
+
+.cyber-btn:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* Primary — filled gradient */
+.cyber-btn--primary {
+  background: linear-gradient(135deg, var(--g-cyan), var(--g-purple));
+  color: #fff;
+  box-shadow: 0 0 24px rgba(0, 245, 255, 0.25);
+}
+
+.cyber-btn--primary:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow:
+    0 0 40px rgba(0, 245, 255, 0.5),
+    0 0 80px rgba(180, 0, 255, 0.25),
+    0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Secondary — outlined neon */
+.cyber-btn--secondary {
+  background: rgba(0, 245, 255, 0.06);
+  color: var(--g-cyan);
+  border: 1px solid rgba(0, 245, 255, 0.4);
+  box-shadow: inset 0 0 15px rgba(0, 245, 255, 0.05);
+}
+
+.cyber-btn--secondary:hover {
+  transform: translateY(-2px) scale(1.04);
+  background: rgba(0, 245, 255, 0.14);
+  box-shadow:
+    0 0 30px rgba(0, 245, 255, 0.3),
+    inset 0 0 20px rgba(0, 245, 255, 0.08);
+}
+
+/* Ghost — minimal */
+.cyber-btn--ghost {
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(240, 244, 255, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cyber-btn--ghost:hover {
+  transform: translateY(-2px) scale(1.03);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+/* Shimmer glow sweep on hover */
+.cyber-btn__glow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.15) 50%,
+    transparent 70%
+  );
+  transform: translateX(-100%);
+  transition: transform 0s;
+}
+
+.cyber-btn:hover .cyber-btn__glow {
+  animation: btn-shine 0.5s ease forwards;
+}
+
+@keyframes btn-shine {
+  to { transform: translateX(100%); }
+}
+
+.cyber-btn__text {
+  position: relative;
+  z-index: 1;
+}
+
+
+/* ══════════════════════════════════════════════════════════════════
+   NEON TEXT
+══════════════════════════════════════════════════════════════════ */
+.neon-text {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 200% 200%;
+  animation: neon-gradient 5s ease infinite;
+}
+
+/* Variant: primary (cyan → purple) */
+.neon-text--primary {
+  background-image: linear-gradient(135deg, var(--g-cyan) 0%, var(--g-purple) 50%, var(--g-cyan) 100%);
+}
+
+/* Variant: fire (pink → orange) */
+.neon-text--fire {
+  background-image: linear-gradient(135deg, var(--g-pink) 0%, var(--g-orange) 50%, var(--g-pink) 100%);
+}
+
+/* Variant: matrix (green → cyan) */
+.neon-text--matrix {
+  background-image: linear-gradient(135deg, var(--g-green) 0%, var(--g-cyan) 50%, var(--g-green) 100%);
+}
+
+@keyframes neon-gradient {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Shine sweep overlay */
+.neon-text--shine {
+  position: relative;
+  display: inline-block;
+}
+
+.neon-text--shine::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.6) 45%,
+    rgba(255, 255, 255, 0.8) 50%,
+    rgba(255, 255, 255, 0.6) 55%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: neon-shine 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes neon-shine {
+  0%   { background-position: -200% center; }
+  60%  { background-position: 200% center; }
+  100% { background-position: 200% center; }
+}
+
+
+/* ══════════════════════════════════════════════════════════════════
+   UTILITY — re-usable modifiers
+══════════════════════════════════════════════════════════════════ */
+.glass-p-sm  { padding: 1rem 1.25rem; }
+.glass-p-md  { padding: 1.5rem; }
+.glass-p-lg  { padding: 2rem; }
+.glass-p-xl  { padding: 2.5rem; }
+
+.glass-rounded-sm  { border-radius: 10px; }
+.glass-rounded-md  { border-radius: var(--g-radius); }
+.glass-rounded-lg  { border-radius: 24px; }
+.glass-rounded-full { border-radius: 9999px; }
